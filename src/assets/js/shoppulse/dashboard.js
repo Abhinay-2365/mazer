@@ -45,22 +45,30 @@ function renderKpis(kpis) {
   }
 }
 
-function renderRevenueChart(container, months) {
-  const labels = months.map((m) =>
-    new Date(`${m.month}-01T00:00:00Z`).toLocaleString('en-US', { month: 'short', year: '2-digit', timeZone: 'UTC' })
-  )
-  container.innerHTML = ''
-  new ApexCharts(container, {
-    chart: { type: 'line', height: 320, toolbar: { show: false } },
+const monthLabel = (m) =>
+  new Date(`${m.month}-01T00:00:00Z`).toLocaleString('en-US', { month: 'short', year: '2-digit', timeZone: 'UTC' })
+
+// Series and labels for the last `count` months.
+const revenueData = (months, count) => {
+  const shown = months.slice(-count)
+  return {
     series: [
-      { name: 'Revenue', type: 'column', data: months.map((m) => m.revenue) },
-      { name: 'Orders', type: 'line', data: months.map((m) => m.orders) },
+      { name: 'Revenue', type: 'column', data: shown.map((m) => m.revenue) },
+      { name: 'Orders', type: 'line', data: shown.map((m) => m.orders) },
     ],
+    xaxis: { categories: shown.map(monthLabel) },
+  }
+}
+
+function renderRevenueChart(container, months) {
+  container.innerHTML = ''
+  const chart = new ApexCharts(container, {
+    chart: { type: 'line', height: 320, toolbar: { show: false } },
+    ...revenueData(months, 12),
     colors: [color('primary'), color('warning')],
     stroke: { width: [0, 3], curve: 'smooth' },
     plotOptions: { bar: { borderRadius: 4, columnWidth: '50%' } },
     dataLabels: { enabled: false },
-    xaxis: { categories: labels },
     yaxis: [
       { title: { text: 'Revenue' }, labels: { formatter: formatCompactCurrency } },
       { opposite: true, title: { text: 'Orders' }, labels: { formatter: (v) => Math.round(v) } },
@@ -71,7 +79,15 @@ function renderRevenueChart(container, months) {
       y: { formatter: (v, { seriesIndex }) => (seriesIndex === 0 ? formatCurrency(v) : formatNumber(v)) },
     },
     legend: { position: 'top' },
-  }).render()
+  })
+  chart.render()
+
+  // 3M / 6M / 12M range buttons
+  document.getElementById('revenue-range').addEventListener('change', (e) => {
+    const count = Number(e.target.value)
+    chart.updateOptions(revenueData(months, count))
+    document.getElementById('revenue-range-label').textContent = `Last ${count} months`
+  })
 }
 
 function renderCategoryChart(container, categories) {

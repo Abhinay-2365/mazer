@@ -51,9 +51,17 @@
     <section class="row">
         <div class="col-12 col-xl-8">
             <div class="card">
-                <div class="card-header">
-                    <h4>Revenue &amp; Orders</h4>
-                    <p class="text-muted mb-0">Last 12 months</p>
+                <div class="card-header d-flex flex-wrap justify-content-between align-items-start gap-2">
+                    <div>
+                        <h4>Revenue &amp; Orders</h4>
+                        <p class="text-muted mb-0" id="revenue-range-label">Last 12 months</p>
+                    </div>
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Date range" id="revenue-range">
+                        {% for months in [3, 6, 12] %}
+                        <input type="radio" class="btn-check" name="revenue-range" id="range-{{ months }}" value="{{ months }}" autocomplete="off" {{ 'checked' if months == 12 }}>
+                        <label class="btn btn-outline-primary" for="range-{{ months }}">{{ months }}M</label>
+                        {% endfor %}
+                    </div>
                 </div>
                 <div class="card-body">
                     <div id="chart-revenue" class="chart-container">
