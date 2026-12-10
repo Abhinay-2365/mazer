@@ -12,5 +12,10 @@
     "name": "Orders",
     "url": "orders.html",
     "icon": "cart-fill"
+  },
+  {
+    "name": "Customers",
+    "url": "customers.html",
+    "icon": "people-fill"
   }
 ]

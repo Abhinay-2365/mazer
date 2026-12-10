@@ -1,0 +1,90 @@
+{% set title = 'Customers' %}
+{% set filename = 'customers.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block styles %}
+<link rel="stylesheet" href="assets/extensions/simple-datatables/style.css">
+<link rel="stylesheet" href="assets/scss/pages/simple-datatables.scss">
+<link rel="stylesheet" href="assets/extensions/toastify-js/src/toastify.css">
+<link rel="stylesheet" href="assets/extensions/sweetalert2/sweetalert2.min.css">
+{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div class="page-title">
+        <div class="row">
+            <div class="col-12 col-md-6 order-md-1 order-last">
+                <h3>Customers</h3>
+                <p class="text-subtitle text-muted">Everyone who has an account with the store.</p>
+            </div>
+            <div class="col-12 col-md-6 order-md-2 order-first">
+                <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Customers</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <section class="section">
+        <div class="alert alert-light-info d-none" id="read-only-notice" role="status">
+            <i class="bi bi-info-circle-fill"></i>
+            Read-only: the app is using <code>data.json</code>. To add, edit or delete customers, run
+            <code>npm run api</code> and <code>npm run dev:api</code>.
+        </div>
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">All Customers</h5>
+                <button type="button" class="btn btn-primary" id="add-customer" disabled>
+                    <i class="bi bi-person-plus"></i> Add customer
+                </button>
+            </div>
+            <div class="card-body" id="customers-container">
+                <div class="text-center py-5"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading…</span></div></div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Add / edit customer form -->
+<div class="modal fade" id="customer-modal" tabindex="-1" aria-labelledby="customer-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="customer-form" novalidate>
+            <div class="modal-header">
+                <h5 class="modal-title" id="customer-modal-title">Add customer</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group mb-3">
+                    <label for="customer-name" class="form-label">Full name</label>
+                    <input type="text" class="form-control" id="customer-name" name="name" required maxlength="60" autocomplete="off">
+                    <div class="invalid-feedback">Enter a name of at least 2 characters.</div>
+                </div>
+                <div class="form-group mb-3">
+                    <label for="customer-email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="customer-email" name="email" required maxlength="100" autocomplete="off">
+                    <div class="invalid-feedback" id="customer-email-feedback">Enter a valid email address.</div>
+                </div>
+                <div class="form-group">
+                    <label for="customer-city" class="form-label">City</label>
+                    <input type="text" class="form-control" id="customer-city" name="city" required maxlength="60" autocomplete="off">
+                    <div class="invalid-feedback">Enter a city.</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="customer-save">Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="assets/extensions/simple-datatables/umd/simple-datatables.js"></script>
+<script src="assets/extensions/toastify-js/src/toastify.js"></script>
+<script src="assets/extensions/sweetalert2/sweetalert2.min.js"></script>
+<script src="assets/js/shoppulse/customers.js" type="module"></script>
+{% endblock %}

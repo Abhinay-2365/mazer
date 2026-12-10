@@ -46,3 +46,57 @@ export function renderError(container, error) {
       Could not load data. ${escapeHtml(error.message)}
     </div>`
 }
+
+// Customer avatar: their photo, or their initials when there is none.
+export function avatar(customer, size = 'md') {
+  if (customer.avatar) {
+    return `<div class="avatar avatar-${size}"><img src="${escapeHtml(customer.avatar)}" alt=""></div>`
+  }
+  const initials = customer.name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('')
+  return `<div class="avatar avatar-${size} bg-primary"><span class="avatar-content">${escapeHtml(initials)}</span></div>`
+}
+
+// Toast notification (Toastify is loaded as a global by the page).
+export function toast(message, type = 'success') {
+  const css = getComputedStyle(document.documentElement)
+  Toastify({
+    text: message,
+    duration: 3000,
+    close: true,
+    gravity: 'top',
+    position: 'right',
+    style: { background: css.getPropertyValue(`--bs-${type}`).trim() },
+  }).showToast()
+}
+
+// simple-datatables table with Bootstrap 5 classes added to its controls so it matches the theme.
+// (Same approach as Mazer's own simple-datatables demo page.) simpleDatatables is a page global.
+export function createDataTable(selector, options = {}) {
+  const table = new simpleDatatables.DataTable(selector, { perPage: 10, ...options })
+
+  const stylePagination = () => {
+    table.wrapper.querySelectorAll('ul.dataTable-pagination-list').forEach((ul) => ul.classList.add('pagination', 'pagination-primary'))
+    table.wrapper.querySelectorAll('ul.dataTable-pagination-list li').forEach((li) => li.classList.add('page-item'))
+    table.wrapper.querySelectorAll('ul.dataTable-pagination-list li a').forEach((a) => a.classList.add('page-link'))
+  }
+  const styleControls = () => {
+    const selector = table.wrapper.querySelector('.dataTable-selector')
+    selector.parentNode.parentNode.insertBefore(selector, selector.parentNode)
+    selector.classList.add('form-select')
+    table.wrapper.querySelector('.dataTable-input').classList.add('form-control')
+  }
+
+  table.on('datatable.init', () => {
+    styleControls()
+    stylePagination()
+  })
+  table.on('datatable.update', stylePagination)
+  table.on('datatable.sort', stylePagination)
+  table.on('datatable.page', stylePagination)
+  return table
+}

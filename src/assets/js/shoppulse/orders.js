@@ -1,5 +1,5 @@
 import { getOrders } from './api.js'
-import { escapeHtml, formatCurrency, formatDate, renderError, statusBadge } from './ui.js'
+import { createDataTable, escapeHtml, formatCurrency, formatDate, renderError, statusBadge } from './ui.js'
 
 const container = document.getElementById('orders-container')
 const modalEl = document.getElementById('order-modal')
@@ -41,35 +41,7 @@ function renderTable(orders) {
       </table>
     </div>`
 
-  const table = new simpleDatatables.DataTable('#orders-table', {
-    perPage: 10,
-    columns: [{ select: 7, sortable: false }],
-  })
-  adaptToBootstrap(table)
-}
-
-// simple-datatables renders its own markup; add Bootstrap 5 classes so it matches the theme.
-// (Same approach as Mazer's own simple-datatables demo page.)
-function adaptToBootstrap(table) {
-  const stylePagination = () => {
-    table.wrapper.querySelectorAll('ul.dataTable-pagination-list').forEach((ul) => ul.classList.add('pagination', 'pagination-primary'))
-    table.wrapper.querySelectorAll('ul.dataTable-pagination-list li').forEach((li) => li.classList.add('page-item'))
-    table.wrapper.querySelectorAll('ul.dataTable-pagination-list li a').forEach((a) => a.classList.add('page-link'))
-  }
-  const styleControls = () => {
-    const selector = table.wrapper.querySelector('.dataTable-selector')
-    selector.parentNode.parentNode.insertBefore(selector, selector.parentNode)
-    selector.classList.add('form-select')
-    table.wrapper.querySelector('.dataTable-input').classList.add('form-control')
-  }
-
-  table.on('datatable.init', () => {
-    styleControls()
-    stylePagination()
-  })
-  table.on('datatable.update', stylePagination)
-  table.on('datatable.sort', stylePagination)
-  table.on('datatable.page', stylePagination)
+  createDataTable('#orders-table', { columns: [{ select: 7, sortable: false }] })
 }
 
 function showOrder(order) {
