@@ -12,3 +12,5 @@ dist.zip
 .pnp.*
 dist/*
 template.zip
+# mock API database (copy of src/static/data/data.json, written by json-server)
+/.api-db

@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite",
     "dev:api": "cross-env VITE_DATA_SOURCE=api vite",
-    "api": "json-server --watch src/static/data/data.json --port 3001",
+    "api": "node scripts/api-db.mjs && json-server --watch .api-db/db.json --port 3001",
+    "api:reset": "node scripts/api-db.mjs --reset",
     "build": "vite build && npm run prettify",
     "watch": "vite build --watch",
     "prod-rtl": "npm run build && rtl",
