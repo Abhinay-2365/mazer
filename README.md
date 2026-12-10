@@ -1,124 +1,100 @@
-# ShopPulse — an e-commerce admin built on Mazer
+# ShopPulse
 
-ShopPulse is a customised version of [Mazer](https://github.com/zuramai/mazer), the open-source Bootstrap 5 admin template.
-The demo dashboard has been turned into a small store back-office. Every number, chart and table is loaded at runtime, either from a JSON file or from a REST API.
+**Live demo:** https://abhinay-2365.github.io/mazer/
 
-![Dashboard, light theme](docs/screenshots/dashboard-light.png)
+ShopPulse is a small admin panel for an online store, built on top of [Mazer](https://github.com/zuramai/mazer), the free Bootstrap 5 dashboard template. The task was to take an existing template and adapt it, not build from scratch, so most of the work was reading Mazer's code, figuring out how it fits together, and changing it to suit the new app.
 
-| Dark theme | Order details | Customer form | Mobile |
-|---|---|---|---|
-| ![Dashboard, dark theme](docs/screenshots/dashboard-dark.png) | ![Order detail modal](docs/screenshots/orders-modal.png) | ![Customer form with validation](docs/screenshots/customers-form.png) | ![Dashboard on a phone](docs/screenshots/dashboard-mobile.png) |
+Nothing on the screen is hard-coded anymore. The dashboard, orders and customers all come from a JSON file, or from a small REST API if you start one locally.
 
-## Quick start
+![Dashboard](docs/screenshots/dashboard-light.png)
 
-Requires Node.js 18 or later.
+## Running it locally
+
+You'll need Node 18 or newer.
 
 ```bash
+git clone https://github.com/Abhinay-2365/mazer.git
+cd mazer
 npm install
-npm run dev          # http://localhost:5173, data read from data/data.json
+npm run dev
 ```
 
-To use the mock REST API instead of the JSON file, run these in two terminals:
+Then open http://localhost:5173. In this mode everything is read from `src/static/data/data.json`.
+
+If you want the version with a real API (this is the one where you can add, edit and delete customers), open two terminals:
 
 ```bash
-npm run api          # json-server on http://localhost:3001
-npm run dev:api      # Vite with VITE_DATA_SOURCE=api
+npm run api       # starts json-server on http://localhost:3001
+npm run dev:api   # starts the app and points it at the API
 ```
 
-The API serves `.api-db/db.json`, a git-ignored copy of the seed data that `npm run api` creates on first run. Changes you make through the app are saved there, and the committed `src/static/data/data.json` is never modified. `npm run api:reset` puts the seed data back.
+The API works on a copy of the data in `.api-db/db.json`, which git ignores, so you can mess around freely. To get the original data back, run `npm run api:reset`.
 
-Production build:
+To build the static site, run `npm run build`. The output goes to `dist/`, and `npm run preview` serves it locally.
 
-```bash
-npm run build        # static site in dist/
-npm run preview      # serve dist/ locally
-```
+> A note on `npm install`: upstream Mazer is set up for yarn, and with npm it fails on two things. One plugin declares an older Vite as a peer dependency, and `summernote` tries to run `husky` after install. The `.npmrc` in the repo works around both, so a plain `npm install` just works.
 
-> `.npmrc` sets `legacy-peer-deps` and `ignore-scripts`. Upstream Mazer is installed with yarn. With npm, two dependencies break the install: `vite-plugin-static-copy` declares an older Vite peer version, and `summernote` runs `husky install` on postinstall.
+## What's in the app
 
-## Pages
+**Dashboard.** Four KPI cards (revenue, orders, new customers and average order value), each showing the change from the previous month. Below them are a revenue/orders chart with 3, 6 and 12 month views, a sales-by-category donut, the six latest orders and the top-selling products. Clicking an order number takes you straight to that order.
 
-| Page | What it shows |
+**Orders.** All 48 orders in a table you can search, sort and page through. "View" opens the order with the customer, line items, shipping and total. You can also link to a specific order, for example `orders.html#SP-1048`.
+
+**Customers.** Every customer with how many orders they've placed, how much they've spent and when they last ordered. Those numbers are calculated from the orders rather than stored. With the API running you can add, edit and delete customers. The form checks for missing fields, a bad email, a too-short name and an email that's already taken. Deleting asks you to confirm first, and you get a toast either way. On the live demo (and with `npm run dev`) there's no API, so the page is read-only and says so.
+
+Dark mode works on every page, and the layout holds up on phones. On narrow screens the tables scroll sideways inside their card instead of breaking the page.
+
+| Dark mode | Order details | Customer form | Phone |
+|---|---|---|---|
+| ![Dashboard in dark mode](docs/screenshots/dashboard-dark.png) | ![Order details](docs/screenshots/orders-modal.png) | ![Customer form with validation](docs/screenshots/customers-form.png) | ![Dashboard on a phone](docs/screenshots/dashboard-mobile.png) |
+
+## How the data side works
+
+All of the fetching lives in one file, [`src/assets/js/shoppulse/api.js`](src/assets/js/shoppulse/api.js). The pages call functions like `getOrders()` or `createCustomer()` and don't know or care where the data comes from. Which source is used depends on one environment variable:
+
+- `VITE_DATA_SOURCE=json` (the default) loads `data/data.json` once and caches it.
+- `VITE_DATA_SOURCE=api` calls json-server, at `http://localhost:3001` unless you set `VITE_API_URL`.
+
+Writes only make sense against the API. In JSON mode the write functions refuse with a clear message, and the UI disables the buttons that would call them.
+
+A few other things I cared about:
+
+- **Loading and errors.** Every card shows a spinner while it loads. If a request fails, only that card shows an error and the rest of the page carries on. If the API isn't running, the message tells you to run `npm run api` instead of just saying "Failed to fetch".
+- **Escaping.** Anything that comes from the data is escaped before it goes into the page.
+- **Chart colours.** The charts read their colours from Bootstrap's CSS variables, so changing the theme colour in SCSS changes the charts too.
+
+The data file has these top-level keys, and each one is also an API endpoint (`/orders`, `/customers` and so on): `kpis`, `salesMonthly`, `salesByCategory`, `topProducts`, `orders` and `customers`. Each order carries a copy of the customer's details, the same way an invoice would. So editing or deleting a customer doesn't rewrite their order history, and the delete dialog mentions this.
+
+## What I changed in Mazer
+
+Rather than fighting the template, I tried to use what was already there:
+
+- **Pages** are new Nunjucks templates that extend Mazer's own `master.html` layout. The KPI cards reuse Mazer's existing card markup, generated in a loop.
+- **The sidebar** in Mazer is built from `sidebar-items.json`, so swapping the demo menu for Dashboard / Orders / Customers was just a data change. The original demo pages are still in the repo and still build; they're just not linked anymore.
+- **Libraries:** ApexCharts, simple-datatables, Toastify, SweetAlert2 and Bootstrap's JS were already bundled with Mazer, so I didn't add any new UI libraries. The only new dependency is `json-server` for the mock API.
+- **Theme:** the brand colour (a teal, `#0e8174`) is set once in [`_brand.scss`](src/assets/scss/_brand.scss). Mazer's SCSS variables are all `!default`, so importing this file first is enough to override them. A handful of places had Mazer's blue hard-coded; those now use `$primary`.
+- **Dark mode fix:** Mazer's dark theme didn't recolour chart axis titles or the donut's centre label, so they were dark text on a dark background.
+- **Branding:** new logo and favicon, page title and footer. The footer still credits Mazer.
+
+The new JavaScript lives in `src/assets/js/shoppulse/`:
+
+| File | What it does |
 |---|---|
-| **Dashboard** (`index.html`) | KPI cards with month-over-month change, a revenue and orders chart with a 3M / 6M / 12M range filter, a sales-by-category donut, recent orders and top products |
-| **Orders** (`orders.html`) | Every order in a searchable, sortable, paginated table. *View* opens a modal with the customer, line items and totals. `orders.html#SP-1048` opens that order directly; the dashboard's order links use this. |
+| `api.js` | All data access, reads and writes |
+| `ui.js` | Shared bits: formatting, escaping, status badges, avatars, toasts, error boxes and the datatable setup |
+| `dashboard.js` | Dashboard widgets and charts |
+| `orders.js` | Orders table and the order modal |
+| `customers.js` | Customers table, the form and delete |
 
-| **Customers** (`customers.html`) | Each customer with their order count, total spent and last order date, all worked out from the orders. In API mode you can **add, edit and delete** customers. The form is validated (required fields, email format, name length, duplicate email), deletes ask for confirmation in a SweetAlert2 dialog, and every result is reported with a toast. In JSON mode the page is read-only and says so. |
+Each feature went in as its own commit, so `git log` is another way to read through the changes.
 
-The demo pages that ship with Mazer are still built and can be opened by URL. They are no longer linked from the sidebar.
+## Deployment
 
-## How the data binding works
+The live site is on GitHub Pages. [`.github/workflows/pages.yml`](.github/workflows/pages.yml) builds and deploys it on every push to `main`. Pages can only host static files, so the live version uses the JSON data, which is why the customer editing buttons are disabled there. Upstream's own demo workflow is still in the repo but only runs in the original Mazer repository.
 
-```
-src/static/data/data.json ──► (fetch)  ─┐
-                                        ├─► assets/js/shoppulse/api.js ──► dashboard.js / orders.js ──► DOM, ApexCharts, simple-datatables
-json-server :3001        ──► (fetch)  ─┘
-```
+## Things I'd do next
 
-- **`api.js` is the only module that knows where data comes from.** It exports these functions, all of which return Promises:
-  - reads: `getKpis()`, `getMonthlySales()`, `getSalesByCategory()`, `getTopProducts()`, `getOrders({ limit })`, `getCustomers()`
-  - writes: `createCustomer()` (POST), `updateCustomer()` (PATCH), `deleteCustomer()` (DELETE)
-- **Writes need the API.** A static JSON file can't be written to. In JSON mode, `canWrite` is `false`, the UI disables the write actions, and the write functions reject with an explanation.
-- The source is chosen at build time with the `VITE_DATA_SOURCE` environment variable. Page code does not change between sources.
+- Let you change an order's status from the order modal
+- Cover `api.js` and the customer form validation with a few tests
+- Remove the Mazer demo pages if the project went any further. I kept them for now because they're handy to compare against.
 
-  | `VITE_DATA_SOURCE` | Source |
-  |---|---|
-  | `json` (default) | `data/data.json`, fetched once and cached |
-  | `api` | `GET ${VITE_API_URL}/<resource>`; `VITE_API_URL` defaults to `http://localhost:3001` |
-
-- **Errors:** network failures and HTTP errors are turned into readable messages, for example *"Cannot reach the API at http://localhost:3001. Is `npm run api` running?"*. Each dashboard widget loads on its own, so one failed request shows an alert in that card and the rest of the page still works.
-- **Loading state:** each container starts with a Bootstrap spinner or placeholder, which is replaced when its data arrives.
-- **Safety:** all data is HTML-escaped (`ui.js → escapeHtml`) before it goes into `innerHTML`.
-- **Theme-aware charts:** chart colours are read from Bootstrap's CSS variables (`--bs-primary` and so on), so they follow the SCSS theme with no hex values in the JavaScript.
-
-### Data schema (`src/static/data/data.json`)
-
-json-server serves the same file, so each top-level key is also an endpoint, for example `/orders` or `/kpis`.
-
-| Key | Shape |
-|---|---|
-| `kpis` | `{ period, revenue, orders, newCustomers, avgOrderValue }`, each metric being `{ value, previous }` |
-| `salesMonthly` | `[{ month: "2026-11", revenue, orders }]` |
-| `salesByCategory` | `[{ category, revenue }]` |
-| `topProducts` | `[{ sku, name, category, price, unitsSold, revenue }]` |
-| `orders` | `[{ id, date, customer: { id, name, email, city, avatar }, items: [{ sku, product, quantity, price }], subtotal, shipping, total, payment, status }]` |
-| `customers` | `[{ id, name, email, city, avatar }]`. `avatar` is `null` for customers added in the app, so the UI shows their initials instead. |
-
-`status` is one of `Pending`, `Processing`, `Shipped`, `Delivered` or `Cancelled`. Each status gets its own badge colour.
-
-## What changed from Mazer
-
-| Area | Change | Files |
-|---|---|---|
-| Setup | npm install works without yarn | `.npmrc` |
-| Data | Sample store data; json-server mock API; `api` and `dev:api` scripts | `src/static/data/data.json`, `package.json` |
-| Data layer | ES6 modules: data access, formatters, escaping, status badges, error alerts | `src/assets/js/shoppulse/api.js`, `ui.js` |
-| Dashboard | Static profile demo replaced with data-bound KPIs, charts and lists | `src/index.html`, `src/assets/js/shoppulse/dashboard.js` |
-| Orders | New page: simple-datatables table styled with Bootstrap 5, plus a detail modal and deep links | `src/orders.html`, `src/assets/js/shoppulse/orders.js` |
-| Theme | Teal brand colour in one variable; hard-coded Mazer blue replaced with `$primary` | `src/assets/scss/_brand.scss`, `_variables.scss`, `themes/dark/_variables-dark.scss` |
-| Dark mode | Chart axis titles and donut labels were dark-on-dark | `themes/dark/_mazer-dark.scss` |
-| Branding | Logo, favicon, page title, footer | `src/assets/static/images/logo/shoppulse-*`, `src/layouts/*`, `src/partials/footer.html`, `vite.config.js` |
-| Navigation | Sidebar reduced to the app's own pages | `src/sidebar-items.json` |
-| Mock API | API writes go to a git-ignored copy of the seed; `api:reset` script | `scripts/api-db.mjs`, `package.json`, `.gitignore` |
-| Customers | New page with create, edit and delete; validated form; SweetAlert2 confirmation; Toastify toasts | `src/customers.html`, `src/assets/js/shoppulse/customers.js`, `api.js`, `ui.js` |
-| Chart filter | 3M / 6M / 12M buttons; the chart updates in place with `updateOptions()` | `src/index.html`, `dashboard.js` |
-
-Each row matches one or two commits; see `git log`.
-
-### Where Mazer's code was reused or extended
-
-- **Layout and templating:** new pages extend Mazer's Nunjucks `master.html`. The KPI cards are generated by a Nunjucks loop over Mazer's existing `stats-icon` card markup.
-- **Sidebar:** Mazer builds the sidebar from `sidebar-items.json`, so changing the navigation only meant editing that data.
-- **Libraries:** ApexCharts, simple-datatables, Toastify, SweetAlert2 and Bootstrap's JS were already bundled, so no new UI dependencies were added. The Bootstrap 5 styling for the datatable follows the approach of Mazer's own demo page.
-- **Theme:** Mazer's SCSS variables are `!default`, so `_brand.scss` is imported first and its values win in both themes.
-
-## Decisions and known limitations
-
-- **Responsive layout:** tested at 390, 768 and 1440 px. On phones, wide tables scroll inside their card rather than the whole page scrolling.
-- **Orders store a copy of the customer's details.** Editing or deleting a customer doesn't change their past orders, much as an invoice keeps the details it was issued with. Deleting a customer keeps their orders, and the confirmation dialog says so.
-- **Font:** the theme keeps Mazer's bundled Nunito font, to avoid adding a font dependency.
-- **Ignored install scripts:** with `ignore-scripts`, dependency install scripts don't run. None are needed to build this project.
-
-## Credits
-
-Built on [Mazer](https://github.com/zuramai/mazer) by [Saugi](https://saugi.me), MIT licensed (see [LICENSE](LICENSE)). The original README is kept in [README_MAZER.md](README_MAZER.md).
