@@ -5,9 +5,9 @@ The demo dashboard has been turned into a small store back-office. Every number,
 
 ![Dashboard, light theme](docs/screenshots/dashboard-light.png)
 
-| Dark theme | Order details | Mobile |
-|---|---|---|
-| ![Dashboard, dark theme](docs/screenshots/dashboard-dark.png) | ![Order detail modal](docs/screenshots/orders-modal.png) | ![Dashboard on a phone](docs/screenshots/dashboard-mobile.png) |
+| Dark theme | Order details | Customer form | Mobile |
+|---|---|---|---|
+| ![Dashboard, dark theme](docs/screenshots/dashboard-dark.png) | ![Order detail modal](docs/screenshots/orders-modal.png) | ![Customer form with validation](docs/screenshots/customers-form.png) | ![Dashboard on a phone](docs/screenshots/dashboard-mobile.png) |
 
 ## Quick start
 
@@ -25,6 +25,8 @@ npm run api          # json-server on http://localhost:3001
 npm run dev:api      # Vite with VITE_DATA_SOURCE=api
 ```
 
+The API serves `.api-db/db.json`, a git-ignored copy of the seed data that `npm run api` creates on first run. Changes you make through the app are saved there, and the committed `src/static/data/data.json` is never modified. `npm run api:reset` puts the seed data back.
+
 Production build:
 
 ```bash
@@ -38,8 +40,10 @@ npm run preview      # serve dist/ locally
 
 | Page | What it shows |
 |---|---|
-| **Dashboard** (`index.html`) | KPI cards with month-over-month change, a revenue and orders chart (last 12 months), a sales-by-category donut, recent orders and top products |
+| **Dashboard** (`index.html`) | KPI cards with month-over-month change, a revenue and orders chart with a 3M / 6M / 12M range filter, a sales-by-category donut, recent orders and top products |
 | **Orders** (`orders.html`) | Every order in a searchable, sortable, paginated table. *View* opens a modal with the customer, line items and totals. `orders.html#SP-1048` opens that order directly; the dashboard's order links use this. |
+
+| **Customers** (`customers.html`) | Each customer with their order count, total spent and last order date, all worked out from the orders. In API mode you can **add, edit and delete** customers. The form is validated (required fields, email format, name length, duplicate email), deletes ask for confirmation in a SweetAlert2 dialog, and every result is reported with a toast. In JSON mode the page is read-only and says so. |
 
 The demo pages that ship with Mazer are still built and can be opened by URL. They are no longer linked from the sidebar.
 
@@ -51,7 +55,10 @@ src/static/data/data.json ──► (fetch)  ─┐
 json-server :3001        ──► (fetch)  ─┘
 ```
 
-- **`api.js` is the only module that knows where data comes from.** It exports `getKpis()`, `getMonthlySales()`, `getSalesByCategory()`, `getTopProducts()` and `getOrders({ limit })`, all of which return Promises.
+- **`api.js` is the only module that knows where data comes from.** It exports these functions, all of which return Promises:
+  - reads: `getKpis()`, `getMonthlySales()`, `getSalesByCategory()`, `getTopProducts()`, `getOrders({ limit })`, `getCustomers()`
+  - writes: `createCustomer()` (POST), `updateCustomer()` (PATCH), `deleteCustomer()` (DELETE)
+- **Writes need the API.** A static JSON file can't be written to. In JSON mode, `canWrite` is `false`, the UI disables the write actions, and the write functions reject with an explanation.
 - The source is chosen at build time with the `VITE_DATA_SOURCE` environment variable. Page code does not change between sources.
 
   | `VITE_DATA_SOURCE` | Source |
@@ -75,7 +82,7 @@ json-server serves the same file, so each top-level key is also an endpoint, for
 | `salesByCategory` | `[{ category, revenue }]` |
 | `topProducts` | `[{ sku, name, category, price, unitsSold, revenue }]` |
 | `orders` | `[{ id, date, customer: { id, name, email, city, avatar }, items: [{ sku, product, quantity, price }], subtotal, shipping, total, payment, status }]` |
-| `customers` | `[{ id, name, email, city, avatar }]`, not used by the UI yet |
+| `customers` | `[{ id, name, email, city, avatar }]`. `avatar` is `null` for customers added in the app, so the UI shows their initials instead. |
 
 `status` is one of `Pending`, `Processing`, `Shipped`, `Delivered` or `Cancelled`. Each status gets its own badge colour.
 
@@ -92,6 +99,9 @@ json-server serves the same file, so each top-level key is also an endpoint, for
 | Dark mode | Chart axis titles and donut labels were dark-on-dark | `themes/dark/_mazer-dark.scss` |
 | Branding | Logo, favicon, page title, footer | `src/assets/static/images/logo/shoppulse-*`, `src/layouts/*`, `src/partials/footer.html`, `vite.config.js` |
 | Navigation | Sidebar reduced to the app's own pages | `src/sidebar-items.json` |
+| Mock API | API writes go to a git-ignored copy of the seed; `api:reset` script | `scripts/api-db.mjs`, `package.json`, `.gitignore` |
+| Customers | New page with create, edit and delete; validated form; SweetAlert2 confirmation; Toastify toasts | `src/customers.html`, `src/assets/js/shoppulse/customers.js`, `api.js`, `ui.js` |
+| Chart filter | 3M / 6M / 12M buttons; the chart updates in place with `updateOptions()` | `src/index.html`, `dashboard.js` |
 
 Each row matches one or two commits; see `git log`.
 
@@ -99,13 +109,13 @@ Each row matches one or two commits; see `git log`.
 
 - **Layout and templating:** new pages extend Mazer's Nunjucks `master.html`. The KPI cards are generated by a Nunjucks loop over Mazer's existing `stats-icon` card markup.
 - **Sidebar:** Mazer builds the sidebar from `sidebar-items.json`, so changing the navigation only meant editing that data.
-- **Libraries:** ApexCharts, simple-datatables and Bootstrap's JS were already bundled, so no new UI dependencies were added. The Bootstrap 5 styling for the datatable follows the approach of Mazer's own demo page.
+- **Libraries:** ApexCharts, simple-datatables, Toastify, SweetAlert2 and Bootstrap's JS were already bundled, so no new UI dependencies were added. The Bootstrap 5 styling for the datatable follows the approach of Mazer's own demo page.
 - **Theme:** Mazer's SCSS variables are `!default`, so `_brand.scss` is imported first and its values win in both themes.
 
 ## Decisions and known limitations
 
 - **Responsive layout:** tested at 390, 768 and 1440 px. On phones, wide tables scroll inside their card rather than the whole page scrolling.
-- **The API uses the same file as the JSON mode.** It's read-only for now. If write endpoints are added later, json-server will write back to that file.
+- **Orders store a copy of the customer's details.** Editing or deleting a customer doesn't change their past orders, much as an invoice keeps the details it was issued with. Deleting a customer keeps their orders, and the confirmation dialog says so.
 - **Font:** the theme keeps Mazer's bundled Nunito font, to avoid adding a font dependency.
 - **Ignored install scripts:** with `ignore-scripts`, dependency install scripts don't run. None are needed to build this project.
 
