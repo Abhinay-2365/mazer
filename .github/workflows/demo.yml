@@ -8,6 +8,8 @@ on:
   
 jobs:
   build:
+    # Upstream's demo deploy; forks deploy with pages.yml instead
+    if: github.repository == 'zuramai/mazer'
     runs-on: ubuntu-latest
 
     steps:
