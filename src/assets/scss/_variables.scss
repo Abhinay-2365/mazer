@@ -11,12 +11,15 @@
 
 $dark-mode: false !default;
 
+// ShopPulse brand overrides (must come before the defaults below)
+@import "./brand";
+
 
 // Mazer Variables
 @import "~bootstrap/scss/functions";
 
 $theme-colors-light: (
-  'primary': #ebf3ff,
+  'primary': tint-color($primary, 88%),
   'secondary': #E6EAEE,
   'success': #D2FFE8 ,
   'danger': #FFDEDE,
@@ -28,7 +31,7 @@ $theme-colors-light: (
 $alert-colors: (
     primary: (
         text-color: #fff,
-        background-color: #435ebe
+        background-color: $primary
     ),
     secondary: (
         text-color: #383d41,

@@ -80,7 +80,7 @@ function renderCategoryChart(container, categories) {
     chart: { type: 'donut', height: 320 },
     series: categories.map((c) => c.revenue),
     labels: categories.map((c) => c.category),
-    colors: ['primary', 'info', 'success', 'warning', 'danger'].map(color),
+    colors: ['primary', 'info', 'warning', 'danger', 'secondary'].map(color),
     legend: { position: 'bottom' },
     dataLabels: { enabled: false },
     tooltip: { y: { formatter: formatCurrency } },
