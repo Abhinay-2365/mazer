@@ -21,7 +21,10 @@
 }
 
 // Apexcharts
-.apexcharts-text tspan {
+.apexcharts-text tspan,
+.apexcharts-yaxis-title-text,
+.apexcharts-datalabel-label,
+.apexcharts-datalabel-value {
     fill: $body-color !important;
 }
 .apexcharts-legend-text {
