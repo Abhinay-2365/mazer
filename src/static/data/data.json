@@ -1,0 +1,1713 @@
+{
+  "store": {
+    "name": "ShopPulse",
+    "currency": "USD"
+  },
+  "kpis": {
+    "period": "November 2026",
+    "revenue": {
+      "value": 56460,
+      "previous": 53564
+    },
+    "orders": {
+      "value": 697,
+      "previous": 744
+    },
+    "newCustomers": {
+      "value": 184,
+      "previous": 163
+    },
+    "avgOrderValue": {
+      "value": 81,
+      "previous": 71.99
+    }
+  },
+  "salesMonthly": [
+    {
+      "month": "2025-12",
+      "revenue": 40342,
+      "orders": 576
+    },
+    {
+      "month": "2026-01",
+      "revenue": 44490,
+      "orders": 609
+    },
+    {
+      "month": "2026-02",
+      "revenue": 47246,
+      "orders": 614
+    },
+    {
+      "month": "2026-03",
+      "revenue": 47398,
+      "orders": 677
+    },
+    {
+      "month": "2026-04",
+      "revenue": 49438,
+      "orders": 651
+    },
+    {
+      "month": "2026-05",
+      "revenue": 49437,
+      "orders": 696
+    },
+    {
+      "month": "2026-06",
+      "revenue": 50178,
+      "orders": 619
+    },
+    {
+      "month": "2026-07",
+      "revenue": 49401,
+      "orders": 618
+    },
+    {
+      "month": "2026-08",
+      "revenue": 48852,
+      "orders": 669
+    },
+    {
+      "month": "2026-09",
+      "revenue": 49062,
+      "orders": 701
+    },
+    {
+      "month": "2026-10",
+      "revenue": 53564,
+      "orders": 744
+    },
+    {
+      "month": "2026-11",
+      "revenue": 56460,
+      "orders": 697
+    }
+  ],
+  "salesByCategory": [
+    {
+      "category": "Electronics",
+      "revenue": 21455
+    },
+    {
+      "category": "Apparel",
+      "revenue": 13550
+    },
+    {
+      "category": "Home & Kitchen",
+      "revenue": 8469
+    },
+    {
+      "category": "Beauty",
+      "revenue": 6775
+    },
+    {
+      "category": "Sports",
+      "revenue": 6211
+    }
+  ],
+  "topProducts": [
+    {
+      "sku": "EL-102",
+      "name": "Smart Watch S2",
+      "category": "Electronics",
+      "price": 199,
+      "unitsSold": 243,
+      "revenue": 48357
+    },
+    {
+      "sku": "AP-202",
+      "name": "Running Sneakers",
+      "category": "Apparel",
+      "price": 79.95,
+      "unitsSold": 225,
+      "revenue": 17988.75
+    },
+    {
+      "sku": "SP-502",
+      "name": "Adjustable Dumbbells",
+      "category": "Sports",
+      "price": 149,
+      "unitsSold": 98,
+      "revenue": 14602
+    },
+    {
+      "sku": "AP-201",
+      "name": "Classic Denim Jacket",
+      "category": "Apparel",
+      "price": 64,
+      "unitsSold": 178,
+      "revenue": 11392
+    },
+    {
+      "sku": "EL-101",
+      "name": "Wireless Earbuds Pro",
+      "category": "Electronics",
+      "price": 89.99,
+      "unitsSold": 122,
+      "revenue": 10978.78
+    }
+  ],
+  "orders": [
+    {
+      "id": "SP-1048",
+      "date": "2026-12-09T00:50:21.609Z",
+      "customer": {
+        "id": 15,
+        "name": "Ravi Kumar",
+        "email": "ravi.kumar@example.com",
+        "city": "Hyderabad",
+        "avatar": "assets/static/images/faces/7.jpg"
+      },
+      "items": [
+        {
+          "sku": "AP-201",
+          "product": "Classic Denim Jacket",
+          "quantity": 2,
+          "price": 64
+        }
+      ],
+      "subtotal": 128,
+      "shipping": 0,
+      "total": 128,
+      "payment": "PayPal",
+      "status": "Processing"
+    },
+    {
+      "id": "SP-1047",
+      "date": "2026-12-08T12:07:23.004Z",
+      "customer": {
+        "id": 13,
+        "name": "Kenji Tanaka",
+        "email": "kenji.tanaka@example.com",
+        "city": "Osaka",
+        "avatar": "assets/static/images/faces/5.jpg"
+      },
+      "items": [
+        {
+          "sku": "EL-102",
+          "product": "Smart Watch S2",
+          "quantity": 1,
+          "price": 199
+        },
+        {
+          "sku": "EL-103",
+          "product": "USB-C Fast Charger",
+          "quantity": 3,
+          "price": 24.5
+        }
+      ],
+      "subtotal": 272.5,
+      "shipping": 0,
+      "total": 272.5,
+      "payment": "PayPal",
+      "status": "Pending"
+    },
+    {
+      "id": "SP-1046",
+      "date": "2026-12-07T20:35:17.211Z",
+      "customer": {
+        "id": 6,
+        "name": "Priya Patel",
+        "email": "priya.patel@example.com",
+        "city": "Mumbai",
+        "avatar": "assets/static/images/faces/6.jpg"
+      },
+      "items": [
+        {
+          "sku": "EL-101",
+          "product": "Wireless Earbuds Pro",
+          "quantity": 2,
+          "price": 89.99
+        },
+        {
+          "sku": "AP-202",
+          "product": "Running Sneakers",
+          "quantity": 3,
+          "price": 79.95
+        },
+        {
+          "sku": "HK-302",
+          "product": "Cast Iron Skillet",
+          "quantity": 1,
+          "price": 36.5
+        }
+      ],
+      "subtotal": 456.33,
+      "shipping": 0,
+      "total": 456.33,
+      "payment": "Debit Card",
+      "status": "Shipped"
+    },
+    {
+      "id": "SP-1045",
+      "date": "2026-12-07T04:26:51.789Z",
+      "customer": {
+        "id": 10,
+        "name": "Ananya Iyer",
+        "email": "ananya.iyer@example.com",
+        "city": "Chennai",
+        "avatar": "assets/static/images/faces/2.jpg"
+      },
+      "items": [
+        {
+          "sku": "AP-202",
+          "product": "Running Sneakers",
+          "quantity": 1,
+          "price": 79.95
+        },
+        {
+          "sku": "EL-103",
+          "product": "USB-C Fast Charger",
+          "quantity": 1,
+          "price": 24.5
+        },
+        {
+          "sku": "BT-401",
+          "product": "Vitamin C Serum",
+          "quantity": 3,
+          "price": 28
+        }
+      ],
+      "subtotal": 188.45,
+      "shipping": 0,
+      "total": 188.45,
+      "payment": "Debit Card",
+      "status": "Pending"
+    },
+    {
+      "id": "SP-1044",
+      "date": "2026-12-05T22:02:19.801Z",
+      "customer": {
+        "id": 5,
+        "name": "Noah Williams",
+        "email": "noah.williams@example.com",
+        "city": "Denver",
+        "avatar": "assets/static/images/faces/5.jpg"
+      },
+      "items": [
+        {
+          "sku": "AP-202",
+          "product": "Running Sneakers",
+          "quantity": 3,
+          "price": 79.95
+        },
+        {
+          "sku": "SP-502",
+          "product": "Adjustable Dumbbells",
+          "quantity": 3,
+          "price": 149
+        },
+        {
+          "sku": "AP-202",
+          "product": "Running Sneakers",
+          "quantity": 1,
+          "price": 79.95
+        }
+      ],
+      "subtotal": 766.8,
+      "shipping": 0,
+      "total": 766.8,
+      "payment": "UPI",
+      "status": "Shipped"
+    },
+    {
+      "id": "SP-1043",
+      "date": "2026-12-05T12:14:02.808Z",
+      "customer": {
+        "id": 12,
+        "name": "Chloe Martin",
+        "email": "chloe.martin@example.com",
+        "city": "Lyon",
+        "avatar": "assets/static/images/faces/4.jpg"
+      },
+      "items": [
+        {
+          "sku": "AP-203",
+          "product": "Cotton Crew T-Shirt",
+          "quantity": 2,
+          "price": 18
+        },
+        {
+          "sku": "HK-302",
+          "product": "Cast Iron Skillet",
+          "quantity": 1,
+          "price": 36.5
+        }
+      ],
+      "subtotal": 72.5,
+      "shipping": 6.99,
+      "total": 79.49,
+      "payment": "UPI",
+      "status": "Pending"
+    },
+    {
+      "id": "SP-1042",
+      "date": "2026-12-04T11:53:38.598Z",
+      "customer": {
+        "id": 15,
+        "name": "Ravi Kumar",
+        "email": "ravi.kumar@example.com",
+        "city": "Hyderabad",
+        "avatar": "assets/static/images/faces/7.jpg"
+      },
+      "items": [
+        {
+          "sku": "EL-102",
+          "product": "Smart Watch S2",
+          "quantity": 1,
+          "price": 199
+        }
+      ],
+      "subtotal": 199,
+      "shipping": 0,
+      "total": 199,
+      "payment": "Debit Card",
+      "status": "Shipped"
+    },
+    {
+      "id": "SP-1041",
+      "date": "2026-12-03T17:41:52.440Z",
+      "customer": {
+        "id": 4,
+        "name": "Sofia Rossi",
+        "email": "sofia.rossi@example.com",
+        "city": "Milan",
+        "avatar": "assets/static/images/faces/4.jpg"
+      },
+      "items": [
+        {
+          "sku": "SP-502",
+          "product": "Adjustable Dumbbells",
+          "quantity": 2,
+          "price": 149
+        }
+      ],
+      "subtotal": 298,
+      "shipping": 0,
+      "total": 298,
+      "payment": "UPI",
+      "status": "Delivered"
+    },
+    {
+      "id": "SP-1040",
+      "date": "2026-12-02T18:46:53.742Z",
+      "customer": {
+        "id": 16,
+        "name": "Grace Lee",
+        "email": "grace.lee@example.com",
+        "city": "Sydney",
+        "avatar": "assets/static/images/faces/8.jpg"
+      },
+      "items": [
+        {
+          "sku": "AP-203",
+          "product": "Cotton Crew T-Shirt",
+          "quantity": 3,
+          "price": 18
+        }
+      ],
+      "subtotal": 54,
+      "shipping": 6.99,
+      "total": 60.99,
+      "payment": "Debit Card",
+      "status": "Processing"
+    },
+    {
+      "id": "SP-1039",
+      "date": "2026-12-01T23:56:13.720Z",
+      "customer": {
+        "id": 15,
+        "name": "Ravi Kumar",
+        "email": "ravi.kumar@example.com",
+        "city": "Hyderabad",
+        "avatar": "assets/static/images/faces/7.jpg"
+      },
+      "items": [
+        {
+          "sku": "HK-301",
+          "product": "Pour-Over Coffee Set",
+          "quantity": 2,
+          "price": 42
+        },
+        {
+          "sku": "BT-401",
+          "product": "Vitamin C Serum",
+          "quantity": 3,
+          "price": 28
+        }
+      ],
+      "subtotal": 168,
+      "shipping": 0,
+      "total": 168,
+      "payment": "PayPal",
+      "status": "Shipped"
+    },
+    {
+      "id": "SP-1038",
+      "date": "2026-12-01T03:25:58.614Z",
+      "customer": {
+        "id": 10,
+        "name": "Ananya Iyer",
+        "email": "ananya.iyer@example.com",
+        "city": "Chennai",
+        "avatar": "assets/static/images/faces/2.jpg"
+      },
+      "items": [
+        {
+          "sku": "HK-302",
+          "product": "Cast Iron Skillet",
+          "quantity": 1,
+          "price": 36.5
+        },
+        {
+          "sku": "AP-202",
+          "product": "Running Sneakers",
+          "quantity": 2,
+          "price": 79.95
+        }
+      ],
+      "subtotal": 196.4,
+      "shipping": 0,
+      "total": 196.4,
+      "payment": "PayPal",
+      "status": "Processing"
+    },
+    {
+      "id": "SP-1037",
+      "date": "2026-11-30T03:53:30.446Z",
+      "customer": {
+        "id": 16,
+        "name": "Grace Lee",
+        "email": "grace.lee@example.com",
+        "city": "Sydney",
+        "avatar": "assets/static/images/faces/8.jpg"
+      },
+      "items": [
+        {
+          "sku": "BT-402",
+          "product": "Hydrating Face Cream",
+          "quantity": 1,
+          "price": 32
+        },
+        {
+          "sku": "SP-501",
+          "product": "Yoga Mat Plus",
+          "quantity": 2,
+          "price": 39
+        },
+        {
+          "sku": "HK-301",
+          "product": "Pour-Over Coffee Set",
+          "quantity": 3,
+          "price": 42
+        }
+      ],
+      "subtotal": 236,
+      "shipping": 0,
+      "total": 236,
+      "payment": "PayPal",
+      "status": "Processing"
+    },
+    {
+      "id": "SP-1036",
+      "date": "2026-11-29T09:50:45.537Z",
+      "customer": {
+        "id": 5,
+        "name": "Noah Williams",
+        "email": "noah.williams@example.com",
+        "city": "Denver",
+        "avatar": "assets/static/images/faces/5.jpg"
+      },
+      "items": [
+        {
+          "sku": "AP-202",
+          "product": "Running Sneakers",
+          "quantity": 1,
+          "price": 79.95
+        }
+      ],
+      "subtotal": 79.95,
+      "shipping": 6.99,
+      "total": 86.94,
+      "payment": "UPI",
+      "status": "Delivered"
+    },
+    {
+      "id": "SP-1035",
+      "date": "2026-11-28T19:02:06.554Z",
+      "customer": {
+        "id": 1,
+        "name": "Aarav Sharma",
+        "email": "aarav.sharma@example.com",
+        "city": "Bengaluru",
+        "avatar": "assets/static/images/faces/1.jpg"
+      },
+      "items": [
+        {
+          "sku": "EL-101",
+          "product": "Wireless Earbuds Pro",
+          "quantity": 1,
+          "price": 89.99
+        },
+        {
+          "sku": "AP-201",
+          "product": "Classic Denim Jacket",
+          "quantity": 3,
+          "price": 64
+        },
+        {
+          "sku": "SP-501",
+          "product": "Yoga Mat Plus",
+          "quantity": 2,
+          "price": 39
+        }
+      ],
+      "subtotal": 359.99,
+      "shipping": 0,
+      "total": 359.99,
+      "payment": "Debit Card",
+      "status": "Shipped"
+    },
+    {
+      "id": "SP-1034",
+      "date": "2026-11-28T03:38:44.217Z",
+      "customer": {
+        "id": 3,
+        "name": "Liam Chen",
+        "email": "liam.chen@example.com",
+        "city": "Toronto",
+        "avatar": "assets/static/images/faces/3.jpg"
+      },
+      "items": [
+        {
+          "sku": "HK-302",
+          "product": "Cast Iron Skillet",
+          "quantity": 2,
+          "price": 36.5
+        }
+      ],
+      "subtotal": 73,
+      "shipping": 6.99,
+      "total": 79.99,
+      "payment": "UPI",
+      "status": "Shipped"
+    },
+    {
+      "id": "SP-1033",
+      "date": "2026-11-27T11:30:30.459Z",
+      "customer": {
+        "id": 4,
+        "name": "Sofia Rossi",
+        "email": "sofia.rossi@example.com",
+        "city": "Milan",
+        "avatar": "assets/static/images/faces/4.jpg"
+      },
+      "items": [
+        {
+          "sku": "EL-103",
+          "product": "USB-C Fast Charger",
+          "quantity": 2,
+          "price": 24.5
+        }
+      ],
+      "subtotal": 49,
+      "shipping": 6.99,
+      "total": 55.99,
+      "payment": "PayPal",
+      "status": "Delivered"
+    },
+    {
+      "id": "SP-1032",
+      "date": "2026-11-26T14:32:03.222Z",
+      "customer": {
+        "id": 10,
+        "name": "Ananya Iyer",
+        "email": "ananya.iyer@example.com",
+        "city": "Chennai",
+        "avatar": "assets/static/images/faces/2.jpg"
+      },
+      "items": [
+        {
+          "sku": "AP-203",
+          "product": "Cotton Crew T-Shirt",
+          "quantity": 3,
+          "price": 18
+        }
+      ],
+      "subtotal": 54,
+      "shipping": 6.99,
+      "total": 60.99,
+      "payment": "PayPal",
+      "status": "Pending"
+    },
+    {
+      "id": "SP-1031",
+      "date": "2026-11-25T17:28:50.411Z",
+      "customer": {
+        "id": 5,
+        "name": "Noah Williams",
+        "email": "noah.williams@example.com",
+        "city": "Denver",
+        "avatar": "assets/static/images/faces/5.jpg"
+      },
+      "items": [
+        {
+          "sku": "BT-401",
+          "product": "Vitamin C Serum",
+          "quantity": 3,
+          "price": 28
+        },
+        {
+          "sku": "EL-102",
+          "product": "Smart Watch S2",
+          "quantity": 2,
+          "price": 199
+        },
+        {
+          "sku": "EL-101",
+          "product": "Wireless Earbuds Pro",
+          "quantity": 1,
+          "price": 89.99
+        }
+      ],
+      "subtotal": 571.99,
+      "shipping": 0,
+      "total": 571.99,
+      "payment": "PayPal",
+      "status": "Processing"
+    },
+    {
+      "id": "SP-1030",
+      "date": "2026-11-24T18:48:27.297Z",
+      "customer": {
+        "id": 5,
+        "name": "Noah Williams",
+        "email": "noah.williams@example.com",
+        "city": "Denver",
+        "avatar": "assets/static/images/faces/5.jpg"
+      },
+      "items": [
+        {
+          "sku": "SP-502",
+          "product": "Adjustable Dumbbells",
+          "quantity": 2,
+          "price": 149
+        },
+        {
+          "sku": "AP-201",
+          "product": "Classic Denim Jacket",
+          "quantity": 3,
+          "price": 64
+        },
+        {
+          "sku": "BT-402",
+          "product": "Hydrating Face Cream",
+          "quantity": 2,
+          "price": 32
+        }
+      ],
+      "subtotal": 554,
+      "shipping": 0,
+      "total": 554,
+      "payment": "Credit Card",
+      "status": "Cancelled"
+    },
+    {
+      "id": "SP-1029",
+      "date": "2026-11-24T03:16:59.910Z",
+      "customer": {
+        "id": 16,
+        "name": "Grace Lee",
+        "email": "grace.lee@example.com",
+        "city": "Sydney",
+        "avatar": "assets/static/images/faces/8.jpg"
+      },
+      "items": [
+        {
+          "sku": "HK-302",
+          "product": "Cast Iron Skillet",
+          "quantity": 1,
+          "price": 36.5
+        },
+        {
+          "sku": "BT-402",
+          "product": "Hydrating Face Cream",
+          "quantity": 3,
+          "price": 32
+        }
+      ],
+      "subtotal": 132.5,
+      "shipping": 0,
+      "total": 132.5,
+      "payment": "PayPal",
+      "status": "Delivered"
+    },
+    {
+      "id": "SP-1028",
+      "date": "2026-11-23T04:08:16.828Z",
+      "customer": {
+        "id": 9,
+        "name": "Ethan Brown",
+        "email": "ethan.brown@example.com",
+        "city": "Seattle",
+        "avatar": "assets/static/images/faces/1.jpg"
+      },
+      "items": [
+        {
+          "sku": "SP-501",
+          "product": "Yoga Mat Plus",
+          "quantity": 1,
+          "price": 39
+        },
+        {
+          "sku": "EL-101",
+          "product": "Wireless Earbuds Pro",
+          "quantity": 2,
+          "price": 89.99
+        }
+      ],
+      "subtotal": 218.98,
+      "shipping": 0,
+      "total": 218.98,
+      "payment": "PayPal",
+      "status": "Shipped"
+    },
+    {
+      "id": "SP-1027",
+      "date": "2026-11-22T01:44:52.913Z",
+      "customer": {
+        "id": 6,
+        "name": "Priya Patel",
+        "email": "priya.patel@example.com",
+        "city": "Mumbai",
+        "avatar": "assets/static/images/faces/6.jpg"
+      },
+      "items": [
+        {
+          "sku": "AP-201",
+          "product": "Classic Denim Jacket",
+          "quantity": 2,
+          "price": 64
+        },
+        {
+          "sku": "EL-101",
+          "product": "Wireless Earbuds Pro",
+          "quantity": 2,
+          "price": 89.99
+        },
+        {
+          "sku": "HK-302",
+          "product": "Cast Iron Skillet",
+          "quantity": 3,
+          "price": 36.5
+        }
+      ],
+      "subtotal": 417.48,
+      "shipping": 0,
+      "total": 417.48,
+      "payment": "Debit Card",
+      "status": "Cancelled"
+    },
+    {
+      "id": "SP-1026",
+      "date": "2026-11-21T16:42:23.825Z",
+      "customer": {
+        "id": 14,
+        "name": "Isabella Garcia",
+        "email": "isabella.garcia@example.com",
+        "city": "Madrid",
+        "avatar": "assets/static/images/faces/6.jpg"
+      },
+      "items": [
+        {
+          "sku": "AP-203",
+          "product": "Cotton Crew T-Shirt",
+          "quantity": 2,
+          "price": 18
+        },
+        {
+          "sku": "AP-202",
+          "product": "Running Sneakers",
+          "quantity": 3,
+          "price": 79.95
+        }
+      ],
+      "subtotal": 275.85,
+      "shipping": 0,
+      "total": 275.85,
+      "payment": "Debit Card",
+      "status": "Shipped"
+    },
+    {
+      "id": "SP-1025",
+      "date": "2026-11-20T21:00:49.262Z",
+      "customer": {
+        "id": 16,
+        "name": "Grace Lee",
+        "email": "grace.lee@example.com",
+        "city": "Sydney",
+        "avatar": "assets/static/images/faces/8.jpg"
+      },
+      "items": [
+        {
+          "sku": "EL-102",
+          "product": "Smart Watch S2",
+          "quantity": 3,
+          "price": 199
+        },
+        {
+          "sku": "EL-103",
+          "product": "USB-C Fast Charger",
+          "quantity": 1,
+          "price": 24.5
+        },
+        {
+          "sku": "AP-203",
+          "product": "Cotton Crew T-Shirt",
+          "quantity": 3,
+          "price": 18
+        }
+      ],
+      "subtotal": 675.5,
+      "shipping": 0,
+      "total": 675.5,
+      "payment": "UPI",
+      "status": "Delivered"
+    },
+    {
+      "id": "SP-1024",
+      "date": "2026-11-20T01:10:39.563Z",
+      "customer": {
+        "id": 11,
+        "name": "Oliver Smith",
+        "email": "oliver.smith@example.com",
+        "city": "London",
+        "avatar": "assets/static/images/faces/3.jpg"
+      },
+      "items": [
+        {
+          "sku": "AP-202",
+          "product": "Running Sneakers",
+          "quantity": 1,
+          "price": 79.95
+        },
+        {
+          "sku": "BT-402",
+          "product": "Hydrating Face Cream",
+          "quantity": 2,
+          "price": 32
+        }
+      ],
+      "subtotal": 143.95,
+      "shipping": 0,
+      "total": 143.95,
+      "payment": "UPI",
+      "status": "Delivered"
+    },
+    {
+      "id": "SP-1023",
+      "date": "2026-11-19T03:03:47.359Z",
+      "customer": {
+        "id": 13,
+        "name": "Kenji Tanaka",
+        "email": "kenji.tanaka@example.com",
+        "city": "Osaka",
+        "avatar": "assets/static/images/faces/5.jpg"
+      },
+      "items": [
+        {
+          "sku": "SP-502",
+          "product": "Adjustable Dumbbells",
+          "quantity": 2,
+          "price": 149
+        },
+        {
+          "sku": "AP-203",
+          "product": "Cotton Crew T-Shirt",
+          "quantity": 1,
+          "price": 18
+        }
+      ],
+      "subtotal": 316,
+      "shipping": 0,
+      "total": 316,
+      "payment": "Credit Card",
+      "status": "Shipped"
+    },
+    {
+      "id": "SP-1022",
+      "date": "2026-11-18T04:07:16.732Z",
+      "customer": {
+        "id": 7,
+        "name": "Lucas Silva",
+        "email": "lucas.silva@example.com",
+        "city": "São Paulo",
+        "avatar": "assets/static/images/faces/7.jpg"
+      },
+      "items": [
+        {
+          "sku": "AP-202",
+          "product": "Running Sneakers",
+          "quantity": 3,
+          "price": 79.95
+        }
+      ],
+      "subtotal": 239.85,
+      "shipping": 0,
+      "total": 239.85,
+      "payment": "Debit Card",
+      "status": "Shipped"
+    },
+    {
+      "id": "SP-1021",
+      "date": "2026-11-17T10:47:02.239Z",
+      "customer": {
+        "id": 9,
+        "name": "Ethan Brown",
+        "email": "ethan.brown@example.com",
+        "city": "Seattle",
+        "avatar": "assets/static/images/faces/1.jpg"
+      },
+      "items": [
+        {
+          "sku": "HK-301",
+          "product": "Pour-Over Coffee Set",
+          "quantity": 1,
+          "price": 42
+        }
+      ],
+      "subtotal": 42,
+      "shipping": 6.99,
+      "total": 48.99,
+      "payment": "Credit Card",
+      "status": "Pending"
+    },
+    {
+      "id": "SP-1020",
+      "date": "2026-11-16T14:55:56.088Z",
+      "customer": {
+        "id": 16,
+        "name": "Grace Lee",
+        "email": "grace.lee@example.com",
+        "city": "Sydney",
+        "avatar": "assets/static/images/faces/8.jpg"
+      },
+      "items": [
+        {
+          "sku": "BT-401",
+          "product": "Vitamin C Serum",
+          "quantity": 3,
+          "price": 28
+        },
+        {
+          "sku": "EL-102",
+          "product": "Smart Watch S2",
+          "quantity": 3,
+          "price": 199
+        }
+      ],
+      "subtotal": 681,
+      "shipping": 0,
+      "total": 681,
+      "payment": "Debit Card",
+      "status": "Delivered"
+    },
+    {
+      "id": "SP-1019",
+      "date": "2026-11-16T03:22:58.520Z",
+      "customer": {
+        "id": 14,
+        "name": "Isabella Garcia",
+        "email": "isabella.garcia@example.com",
+        "city": "Madrid",
+        "avatar": "assets/static/images/faces/6.jpg"
+      },
+      "items": [
+        {
+          "sku": "HK-301",
+          "product": "Pour-Over Coffee Set",
+          "quantity": 1,
+          "price": 42
+        }
+      ],
+      "subtotal": 42,
+      "shipping": 6.99,
+      "total": 48.99,
+      "payment": "Debit Card",
+      "status": "Cancelled"
+    },
+    {
+      "id": "SP-1018",
+      "date": "2026-11-15T06:49:25.531Z",
+      "customer": {
+        "id": 14,
+        "name": "Isabella Garcia",
+        "email": "isabella.garcia@example.com",
+        "city": "Madrid",
+        "avatar": "assets/static/images/faces/6.jpg"
+      },
+      "items": [
+        {
+          "sku": "EL-101",
+          "product": "Wireless Earbuds Pro",
+          "quantity": 2,
+          "price": 89.99
+        },
+        {
+          "sku": "HK-301",
+          "product": "Pour-Over Coffee Set",
+          "quantity": 1,
+          "price": 42
+        }
+      ],
+      "subtotal": 221.98,
+      "shipping": 0,
+      "total": 221.98,
+      "payment": "Debit Card",
+      "status": "Cancelled"
+    },
+    {
+      "id": "SP-1017",
+      "date": "2026-11-14T07:13:00.743Z",
+      "customer": {
+        "id": 6,
+        "name": "Priya Patel",
+        "email": "priya.patel@example.com",
+        "city": "Mumbai",
+        "avatar": "assets/static/images/faces/6.jpg"
+      },
+      "items": [
+        {
+          "sku": "AP-201",
+          "product": "Classic Denim Jacket",
+          "quantity": 2,
+          "price": 64
+        },
+        {
+          "sku": "AP-202",
+          "product": "Running Sneakers",
+          "quantity": 2,
+          "price": 79.95
+        }
+      ],
+      "subtotal": 287.9,
+      "shipping": 0,
+      "total": 287.9,
+      "payment": "PayPal",
+      "status": "Delivered"
+    },
+    {
+      "id": "SP-1016",
+      "date": "2026-11-13T12:14:06.918Z",
+      "customer": {
+        "id": 12,
+        "name": "Chloe Martin",
+        "email": "chloe.martin@example.com",
+        "city": "Lyon",
+        "avatar": "assets/static/images/faces/4.jpg"
+      },
+      "items": [
+        {
+          "sku": "EL-102",
+          "product": "Smart Watch S2",
+          "quantity": 2,
+          "price": 199
+        },
+        {
+          "sku": "EL-103",
+          "product": "USB-C Fast Charger",
+          "quantity": 1,
+          "price": 24.5
+        },
+        {
+          "sku": "EL-103",
+          "product": "USB-C Fast Charger",
+          "quantity": 3,
+          "price": 24.5
+        }
+      ],
+      "subtotal": 496,
+      "shipping": 0,
+      "total": 496,
+      "payment": "UPI",
+      "status": "Shipped"
+    },
+    {
+      "id": "SP-1015",
+      "date": "2026-11-12T12:15:54.467Z",
+      "customer": {
+        "id": 16,
+        "name": "Grace Lee",
+        "email": "grace.lee@example.com",
+        "city": "Sydney",
+        "avatar": "assets/static/images/faces/8.jpg"
+      },
+      "items": [
+        {
+          "sku": "AP-201",
+          "product": "Classic Denim Jacket",
+          "quantity": 2,
+          "price": 64
+        },
+        {
+          "sku": "EL-103",
+          "product": "USB-C Fast Charger",
+          "quantity": 1,
+          "price": 24.5
+        }
+      ],
+      "subtotal": 152.5,
+      "shipping": 0,
+      "total": 152.5,
+      "payment": "Credit Card",
+      "status": "Processing"
+    },
+    {
+      "id": "SP-1014",
+      "date": "2026-11-11T20:46:07.519Z",
+      "customer": {
+        "id": 2,
+        "name": "Emma Johnson",
+        "email": "emma.johnson@example.com",
+        "city": "Austin",
+        "avatar": "assets/static/images/faces/2.jpg"
+      },
+      "items": [
+        {
+          "sku": "HK-301",
+          "product": "Pour-Over Coffee Set",
+          "quantity": 1,
+          "price": 42
+        },
+        {
+          "sku": "AP-202",
+          "product": "Running Sneakers",
+          "quantity": 1,
+          "price": 79.95
+        },
+        {
+          "sku": "BT-402",
+          "product": "Hydrating Face Cream",
+          "quantity": 2,
+          "price": 32
+        }
+      ],
+      "subtotal": 185.95,
+      "shipping": 0,
+      "total": 185.95,
+      "payment": "UPI",
+      "status": "Delivered"
+    },
+    {
+      "id": "SP-1013",
+      "date": "2026-11-11T00:48:34.059Z",
+      "customer": {
+        "id": 12,
+        "name": "Chloe Martin",
+        "email": "chloe.martin@example.com",
+        "city": "Lyon",
+        "avatar": "assets/static/images/faces/4.jpg"
+      },
+      "items": [
+        {
+          "sku": "EL-102",
+          "product": "Smart Watch S2",
+          "quantity": 2,
+          "price": 199
+        },
+        {
+          "sku": "AP-201",
+          "product": "Classic Denim Jacket",
+          "quantity": 2,
+          "price": 64
+        },
+        {
+          "sku": "EL-103",
+          "product": "USB-C Fast Charger",
+          "quantity": 2,
+          "price": 24.5
+        }
+      ],
+      "subtotal": 575,
+      "shipping": 0,
+      "total": 575,
+      "payment": "Debit Card",
+      "status": "Delivered"
+    },
+    {
+      "id": "SP-1012",
+      "date": "2026-11-10T08:59:10.629Z",
+      "customer": {
+        "id": 1,
+        "name": "Aarav Sharma",
+        "email": "aarav.sharma@example.com",
+        "city": "Bengaluru",
+        "avatar": "assets/static/images/faces/1.jpg"
+      },
+      "items": [
+        {
+          "sku": "AP-203",
+          "product": "Cotton Crew T-Shirt",
+          "quantity": 2,
+          "price": 18
+        }
+      ],
+      "subtotal": 36,
+      "shipping": 6.99,
+      "total": 42.99,
+      "payment": "UPI",
+      "status": "Shipped"
+    },
+    {
+      "id": "SP-1011",
+      "date": "2026-11-09T16:02:42.171Z",
+      "customer": {
+        "id": 5,
+        "name": "Noah Williams",
+        "email": "noah.williams@example.com",
+        "city": "Denver",
+        "avatar": "assets/static/images/faces/5.jpg"
+      },
+      "items": [
+        {
+          "sku": "BT-401",
+          "product": "Vitamin C Serum",
+          "quantity": 2,
+          "price": 28
+        },
+        {
+          "sku": "BT-402",
+          "product": "Hydrating Face Cream",
+          "quantity": 2,
+          "price": 32
+        },
+        {
+          "sku": "AP-201",
+          "product": "Classic Denim Jacket",
+          "quantity": 2,
+          "price": 64
+        }
+      ],
+      "subtotal": 248,
+      "shipping": 0,
+      "total": 248,
+      "payment": "PayPal",
+      "status": "Shipped"
+    },
+    {
+      "id": "SP-1010",
+      "date": "2026-11-08T11:23:12.902Z",
+      "customer": {
+        "id": 8,
+        "name": "Mia Müller",
+        "email": "mia.muller@example.com",
+        "city": "Berlin",
+        "avatar": "assets/static/images/faces/8.jpg"
+      },
+      "items": [
+        {
+          "sku": "SP-501",
+          "product": "Yoga Mat Plus",
+          "quantity": 2,
+          "price": 39
+        },
+        {
+          "sku": "AP-203",
+          "product": "Cotton Crew T-Shirt",
+          "quantity": 3,
+          "price": 18
+        }
+      ],
+      "subtotal": 132,
+      "shipping": 0,
+      "total": 132,
+      "payment": "Debit Card",
+      "status": "Delivered"
+    },
+    {
+      "id": "SP-1009",
+      "date": "2026-11-07T22:28:21.074Z",
+      "customer": {
+        "id": 16,
+        "name": "Grace Lee",
+        "email": "grace.lee@example.com",
+        "city": "Sydney",
+        "avatar": "assets/static/images/faces/8.jpg"
+      },
+      "items": [
+        {
+          "sku": "EL-103",
+          "product": "USB-C Fast Charger",
+          "quantity": 2,
+          "price": 24.5
+        },
+        {
+          "sku": "HK-301",
+          "product": "Pour-Over Coffee Set",
+          "quantity": 1,
+          "price": 42
+        }
+      ],
+      "subtotal": 91,
+      "shipping": 6.99,
+      "total": 97.99,
+      "payment": "PayPal",
+      "status": "Pending"
+    },
+    {
+      "id": "SP-1008",
+      "date": "2026-11-06T19:14:10.482Z",
+      "customer": {
+        "id": 2,
+        "name": "Emma Johnson",
+        "email": "emma.johnson@example.com",
+        "city": "Austin",
+        "avatar": "assets/static/images/faces/2.jpg"
+      },
+      "items": [
+        {
+          "sku": "AP-202",
+          "product": "Running Sneakers",
+          "quantity": 2,
+          "price": 79.95
+        },
+        {
+          "sku": "BT-401",
+          "product": "Vitamin C Serum",
+          "quantity": 1,
+          "price": 28
+        },
+        {
+          "sku": "BT-402",
+          "product": "Hydrating Face Cream",
+          "quantity": 3,
+          "price": 32
+        }
+      ],
+      "subtotal": 283.9,
+      "shipping": 0,
+      "total": 283.9,
+      "payment": "Credit Card",
+      "status": "Delivered"
+    },
+    {
+      "id": "SP-1007",
+      "date": "2026-11-06T13:44:22.364Z",
+      "customer": {
+        "id": 3,
+        "name": "Liam Chen",
+        "email": "liam.chen@example.com",
+        "city": "Toronto",
+        "avatar": "assets/static/images/faces/3.jpg"
+      },
+      "items": [
+        {
+          "sku": "EL-102",
+          "product": "Smart Watch S2",
+          "quantity": 3,
+          "price": 199
+        },
+        {
+          "sku": "AP-203",
+          "product": "Cotton Crew T-Shirt",
+          "quantity": 3,
+          "price": 18
+        }
+      ],
+      "subtotal": 651,
+      "shipping": 0,
+      "total": 651,
+      "payment": "UPI",
+      "status": "Cancelled"
+    },
+    {
+      "id": "SP-1006",
+      "date": "2026-11-05T12:17:01.854Z",
+      "customer": {
+        "id": 6,
+        "name": "Priya Patel",
+        "email": "priya.patel@example.com",
+        "city": "Mumbai",
+        "avatar": "assets/static/images/faces/6.jpg"
+      },
+      "items": [
+        {
+          "sku": "EL-101",
+          "product": "Wireless Earbuds Pro",
+          "quantity": 2,
+          "price": 89.99
+        },
+        {
+          "sku": "EL-102",
+          "product": "Smart Watch S2",
+          "quantity": 2,
+          "price": 199
+        }
+      ],
+      "subtotal": 577.98,
+      "shipping": 0,
+      "total": 577.98,
+      "payment": "Credit Card",
+      "status": "Delivered"
+    },
+    {
+      "id": "SP-1005",
+      "date": "2026-11-04T06:04:08.548Z",
+      "customer": {
+        "id": 7,
+        "name": "Lucas Silva",
+        "email": "lucas.silva@example.com",
+        "city": "São Paulo",
+        "avatar": "assets/static/images/faces/7.jpg"
+      },
+      "items": [
+        {
+          "sku": "SP-501",
+          "product": "Yoga Mat Plus",
+          "quantity": 3,
+          "price": 39
+        },
+        {
+          "sku": "HK-301",
+          "product": "Pour-Over Coffee Set",
+          "quantity": 3,
+          "price": 42
+        },
+        {
+          "sku": "HK-302",
+          "product": "Cast Iron Skillet",
+          "quantity": 2,
+          "price": 36.5
+        }
+      ],
+      "subtotal": 316,
+      "shipping": 0,
+      "total": 316,
+      "payment": "PayPal",
+      "status": "Delivered"
+    },
+    {
+      "id": "SP-1004",
+      "date": "2026-11-03T11:37:07.915Z",
+      "customer": {
+        "id": 8,
+        "name": "Mia Müller",
+        "email": "mia.muller@example.com",
+        "city": "Berlin",
+        "avatar": "assets/static/images/faces/8.jpg"
+      },
+      "items": [
+        {
+          "sku": "EL-102",
+          "product": "Smart Watch S2",
+          "quantity": 3,
+          "price": 199
+        },
+        {
+          "sku": "AP-203",
+          "product": "Cotton Crew T-Shirt",
+          "quantity": 2,
+          "price": 18
+        }
+      ],
+      "subtotal": 633,
+      "shipping": 0,
+      "total": 633,
+      "payment": "Credit Card",
+      "status": "Delivered"
+    },
+    {
+      "id": "SP-1003",
+      "date": "2026-11-02T18:07:24.325Z",
+      "customer": {
+        "id": 9,
+        "name": "Ethan Brown",
+        "email": "ethan.brown@example.com",
+        "city": "Seattle",
+        "avatar": "assets/static/images/faces/1.jpg"
+      },
+      "items": [
+        {
+          "sku": "EL-102",
+          "product": "Smart Watch S2",
+          "quantity": 3,
+          "price": 199
+        }
+      ],
+      "subtotal": 597,
+      "shipping": 0,
+      "total": 597,
+      "payment": "Debit Card",
+      "status": "Processing"
+    },
+    {
+      "id": "SP-1002",
+      "date": "2026-11-01T23:54:34.263Z",
+      "customer": {
+        "id": 8,
+        "name": "Mia Müller",
+        "email": "mia.muller@example.com",
+        "city": "Berlin",
+        "avatar": "assets/static/images/faces/8.jpg"
+      },
+      "items": [
+        {
+          "sku": "BT-402",
+          "product": "Hydrating Face Cream",
+          "quantity": 3,
+          "price": 32
+        }
+      ],
+      "subtotal": 96,
+      "shipping": 6.99,
+      "total": 102.99,
+      "payment": "Credit Card",
+      "status": "Delivered"
+    },
+    {
+      "id": "SP-1001",
+      "date": "2026-11-01T00:00:20.678Z",
+      "customer": {
+        "id": 16,
+        "name": "Grace Lee",
+        "email": "grace.lee@example.com",
+        "city": "Sydney",
+        "avatar": "assets/static/images/faces/8.jpg"
+      },
+      "items": [
+        {
+          "sku": "BT-401",
+          "product": "Vitamin C Serum",
+          "quantity": 1,
+          "price": 28
+        },
+        {
+          "sku": "AP-202",
+          "product": "Running Sneakers",
+          "quantity": 1,
+          "price": 79.95
+        }
+      ],
+      "subtotal": 107.95,
+      "shipping": 0,
+      "total": 107.95,
+      "payment": "UPI",
+      "status": "Shipped"
+    }
+  ],
+  "customers": [
+    {
+      "id": 1,
+      "name": "Aarav Sharma",
+      "email": "aarav.sharma@example.com",
+      "city": "Bengaluru",
+      "avatar": "assets/static/images/faces/1.jpg"
+    },
+    {
+      "id": 2,
+      "name": "Emma Johnson",
+      "email": "emma.johnson@example.com",
+      "city": "Austin",
+      "avatar": "assets/static/images/faces/2.jpg"
+    },
+    {
+      "id": 3,
+      "name": "Liam Chen",
+      "email": "liam.chen@example.com",
+      "city": "Toronto",
+      "avatar": "assets/static/images/faces/3.jpg"
+    },
+    {
+      "id": 4,
+      "name": "Sofia Rossi",
+      "email": "sofia.rossi@example.com",
+      "city": "Milan",
+      "avatar": "assets/static/images/faces/4.jpg"
+    },
+    {
+      "id": 5,
+      "name": "Noah Williams",
+      "email": "noah.williams@example.com",
+      "city": "Denver",
+      "avatar": "assets/static/images/faces/5.jpg"
+    },
+    {
+      "id": 6,
+      "name": "Priya Patel",
+      "email": "priya.patel@example.com",
+      "city": "Mumbai",
+      "avatar": "assets/static/images/faces/6.jpg"
+    },
+    {
+      "id": 7,
+      "name": "Lucas Silva",
+      "email": "lucas.silva@example.com",
+      "city": "São Paulo",
+      "avatar": "assets/static/images/faces/7.jpg"
+    },
+    {
+      "id": 8,
+      "name": "Mia Müller",
+      "email": "mia.muller@example.com",
+      "city": "Berlin",
+      "avatar": "assets/static/images/faces/8.jpg"
+    },
+    {
+      "id": 9,
+      "name": "Ethan Brown",
+      "email": "ethan.brown@example.com",
+      "city": "Seattle",
+      "avatar": "assets/static/images/faces/1.jpg"
+    },
+    {
+      "id": 10,
+      "name": "Ananya Iyer",
+      "email": "ananya.iyer@example.com",
+      "city": "Chennai",
+      "avatar": "assets/static/images/faces/2.jpg"
+    },
+    {
+      "id": 11,
+      "name": "Oliver Smith",
+      "email": "oliver.smith@example.com",
+      "city": "London",
+      "avatar": "assets/static/images/faces/3.jpg"
+    },
+    {
+      "id": 12,
+      "name": "Chloe Martin",
+      "email": "chloe.martin@example.com",
+      "city": "Lyon",
+      "avatar": "assets/static/images/faces/4.jpg"
+    },
+    {
+      "id": 13,
+      "name": "Kenji Tanaka",
+      "email": "kenji.tanaka@example.com",
+      "city": "Osaka",
+      "avatar": "assets/static/images/faces/5.jpg"
+    },
+    {
+      "id": 14,
+      "name": "Isabella Garcia",
+      "email": "isabella.garcia@example.com",
+      "city": "Madrid",
+      "avatar": "assets/static/images/faces/6.jpg"
+    },
+    {
+      "id": 15,
+      "name": "Ravi Kumar",
+      "email": "ravi.kumar@example.com",
+      "city": "Hyderabad",
+      "avatar": "assets/static/images/faces/7.jpg"
+    },
+    {
+      "id": 16,
+      "name": "Grace Lee",
+      "email": "grace.lee@example.com",
+      "city": "Sydney",
+      "avatar": "assets/static/images/faces/8.jpg"
+    }
+  ]
+}
