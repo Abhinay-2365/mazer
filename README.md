@@ -1,136 +1,114 @@
-<h1 align="center">Mazer Dashboard</h1>
+# ShopPulse — an e-commerce admin built on Mazer
 
-![Mazer Screenshot](https://user-images.githubusercontent.com/45036724/167523601-9d20fb17-1989-488f-b619-cb53c0db8898.png)
+ShopPulse is a customised version of [Mazer](https://github.com/zuramai/mazer), the open-source Bootstrap 5 admin template.
+The demo dashboard has been turned into a small store back-office. Every number, chart and table is loaded at runtime, either from a JSON file or from a REST API.
 
-<p align="center">Mazer is an Admin Dashboard Template that can help you develop faster. Made with Bootstrap 5. No jQuery dependency.</p>
-<div align="center">
+![Dashboard, light theme](docs/screenshots/dashboard-light.png)
 
-[![All Contributors](https://img.shields.io/github/contributors/zuramai/mazer)](https://github.com/zuramai/mazer/graphs/contributors)
-![GitHub last commit](https://img.shields.io/github/last-commit/zuramai/mazer.svg)
-![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/zuramai/mazer)
-[![License](https://img.shields.io/github/license/zuramai/mazer.svg)](LICENSE)
+| Dark theme | Order details | Mobile |
+|---|---|---|
+| ![Dashboard, dark theme](docs/screenshots/dashboard-dark.png) | ![Order detail modal](docs/screenshots/orders-modal.png) | ![Dashboard on a phone](docs/screenshots/dashboard-mobile.png) |
 
-</div>
+## Quick start
 
-<p align="center">
-	<a href="http://zuramai.github.io/mazer/demo">Demo Page</a>&nbsp;&nbsp;&nbsp;
-	<a href="http://zuramai.github.io/mazer/docs">Documentation Page</a>&nbsp;&nbsp;&nbsp;
-	<a href="https://github.com/zuramai/mazer/blob/main/README_INDONESIAN.md">Indonesian README</a>&nbsp;&nbsp;&nbsp;
-</p>
+Requires Node.js 18 or later.
 
-
-## Installation
-
-### Using a ready-made built (recommended)
-
-Download the latest release from the [releases page](https://github.com/zuramai/mazer/releases "releases page").
-Open the index HTML file and explore the source code.
-
-### Building yourself
-
-1. Clone the repository 
-```sh
-git clone https://github.com/zuramai/mazer
-```
-
-2. Install dependencies
-```sh
-yarn install
-# OR
+```bash
 npm install
+npm run dev          # http://localhost:5173, data read from data/data.json
 ```
 
-3. Run it locally
-```sh
-npm run dev
+To use the mock REST API instead of the JSON file, run these in two terminals:
+
+```bash
+npm run api          # json-server on http://localhost:3001
+npm run dev:api      # Vite with VITE_DATA_SOURCE=api
 ```
 
-4. Open `http://localhost:5173` in your browser
+Production build:
 
-### Building with Docker
-
-- Clone the repository `git clone https://github.com/zuramai/mazer`
-- Make sure you have Docker installed and run:
-    - `docker build -t mazer-frontend .`
-    - `docker run -it -d -p 5173:80 --name mazer mazer-frontend`
-    - Open `http://localhost:5173`
-### Using CDN 
-Simple example using CDN from [jsdelivr.net](https://www.jsdelivr.com/).
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Mazer Admin Dashboard</title>
-
-    <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/svg/favicon.svg" type="image/x-icon">
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app-dark.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/iconly.css">
-</head>
-
-<body>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/initTheme.js"></script>
-    <!-- Start content here -->
-
-    <!-- End content -->
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/components/dark.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/extensions/perfect-scrollbar/perfect-scrollbar.min.js"></script>
-
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/js/app.js"></script>
-
-    <!-- Need: Apexcharts -->
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/extensions/apexcharts/apexcharts.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/pages/dashboard.js"></script>
-</body>
-
-</html>
+```bash
+npm run build        # static site in dist/
+npm run preview      # serve dist/ locally
 ```
 
-#### CDN Prefix
+> `.npmrc` sets `legacy-peer-deps` and `ignore-scripts`. Upstream Mazer is installed with yarn. With npm, two dependencies break the install: `vite-plugin-static-copy` declares an older Vite peer version, and `summernote` runs `husky install` on postinstall.
 
-You can use the url with a prefix like this:
+## Pages
+
+| Page | What it shows |
+|---|---|
+| **Dashboard** (`index.html`) | KPI cards with month-over-month change, a revenue and orders chart (last 12 months), a sales-by-category donut, recent orders and top products |
+| **Orders** (`orders.html`) | Every order in a searchable, sortable, paginated table. *View* opens a modal with the customer, line items and totals. `orders.html#SP-1048` opens that order directly; the dashboard's order links use this. |
+
+The demo pages that ship with Mazer are still built and can be opened by URL. They are no longer linked from the sidebar.
+
+## How the data binding works
+
 ```
-https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo
+src/static/data/data.json ──► (fetch)  ─┐
+                                        ├─► assets/js/shoppulse/api.js ──► dashboard.js / orders.js ──► DOM, ApexCharts, simple-datatables
+json-server :3001        ──► (fetch)  ─┘
 ```
 
-A simple example:
-```
-https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app.css
-```
+- **`api.js` is the only module that knows where data comes from.** It exports `getKpis()`, `getMonthlySales()`, `getSalesByCategory()`, `getTopProducts()` and `getOrders({ limit })`, all of which return Promises.
+- The source is chosen at build time with the `VITE_DATA_SOURCE` environment variable. Page code does not change between sources.
 
-## Community Mazer-based open sources
+  | `VITE_DATA_SOURCE` | Source |
+  |---|---|
+  | `json` (default) | `data/data.json`, fetched once and cached |
+  | `api` | `GET ${VITE_API_URL}/<resource>`; `VITE_API_URL` defaults to `http://localhost:3001` |
 
-- [CodeIgniter 4](https://github.com/irsyadulibad/mazer-codeigniter) by [@irsyadulibad](https://github.com/irsyadulibad)
-- [Laravel Mazer Starter](https://github.com/billalxcode/laravel-mazer-starter) by [@billalxcode](https://github.com/billalxcode)
-- [Nuxt](https://github.com/fzn0x/mazer-nuxt) by [@fzn0x](https://github.com/fzn0x)
-- [React JS Component Library](https://github.com/fachryansyah/react-mazer-ui) by [@fachryansyah](https://github.com/fachryansyah/)
-- [Adonisjs 5](https://github.com/afman42/mazer-adonisjs) by [@afman42](https://github.com/afman42/)
-- [Django](https://github.com/bimbims125/mazer-django) by [@bimbims125](https://github.com/bimbims125/)
-- [Flask](https://github.com/antheiz/mazer-flask) by [@antheiz](https://github.com/antheiz/)
-- [Symfony 6.3 (Mazer 2.1.0)](https://github.com/TheoD02/mazer-symfony-6.3/tree/mazer-2.1.0) by [@theod02](ttps://github.com/TheoD02)
-- [Spring-Thymeleaf](https://github.com/deyhay-enterprise/spring-project-mazer-template) by [@hi-rullah](https://github.com/hi-rullah)
-- [Ruby on Rails](https://github.com/noesya/mazer-rails) by [@noesya](https://github.com/noesya)
-- [Yii2](https://github.com/anovsiradj/yii2-theme-mazer) by [@anovsiradj](https://github.com/anovsiradj)
-- [Next JS](https://github.com/dipras/next-mazer) by [@dipras](https://github.com/dipras)
-- Did you make in another framework or tools? Open up Pull Requests and put yours here! 😃
+- **Errors:** network failures and HTTP errors are turned into readable messages, for example *"Cannot reach the API at http://localhost:3001. Is `npm run api` running?"*. Each dashboard widget loads on its own, so one failed request shows an alert in that card and the rest of the page still works.
+- **Loading state:** each container starts with a Bootstrap spinner or placeholder, which is replaced when its data arrives.
+- **Safety:** all data is HTML-escaped (`ui.js → escapeHtml`) before it goes into `innerHTML`.
+- **Theme-aware charts:** chart colours are read from Bootstrap's CSS variables (`--bs-primary` and so on), so they follow the SCSS theme with no hex values in the JavaScript.
 
-## Contributing
+### Data schema (`src/static/data/data.json`)
 
-Please follow [Contributing Guide](./CONTRIBUTING.md) before contributing.
+json-server serves the same file, so each top-level key is also an endpoint, for example `/orders` or `/kpis`.
 
-## License
+| Key | Shape |
+|---|---|
+| `kpis` | `{ period, revenue, orders, newCustomers, avgOrderValue }`, each metric being `{ value, previous }` |
+| `salesMonthly` | `[{ month: "2026-11", revenue, orders }]` |
+| `salesByCategory` | `[{ category, revenue }]` |
+| `topProducts` | `[{ sku, name, category, price, unitsSold, revenue }]` |
+| `orders` | `[{ id, date, customer: { id, name, email, city, avatar }, items: [{ sku, product, quantity, price }], subtotal, shipping, total, payment, status }]` |
+| `customers` | `[{ id, name, email, city, avatar }]`, not used by the UI yet |
 
-Mazer is under [MIT License](./LICENSE).
+`status` is one of `Pending`, `Processing`, `Shipped`, `Delivered` or `Cancelled`. Each status gets its own badge colour.
 
-## Author
+## What changed from Mazer
 
-Mazer is created by <a href="https://saugi.me">Saugi</a>.
+| Area | Change | Files |
+|---|---|---|
+| Setup | npm install works without yarn | `.npmrc` |
+| Data | Sample store data; json-server mock API; `api` and `dev:api` scripts | `src/static/data/data.json`, `package.json` |
+| Data layer | ES6 modules: data access, formatters, escaping, status badges, error alerts | `src/assets/js/shoppulse/api.js`, `ui.js` |
+| Dashboard | Static profile demo replaced with data-bound KPIs, charts and lists | `src/index.html`, `src/assets/js/shoppulse/dashboard.js` |
+| Orders | New page: simple-datatables table styled with Bootstrap 5, plus a detail modal and deep links | `src/orders.html`, `src/assets/js/shoppulse/orders.js` |
+| Theme | Teal brand colour in one variable; hard-coded Mazer blue replaced with `$primary` | `src/assets/scss/_brand.scss`, `_variables.scss`, `themes/dark/_variables-dark.scss` |
+| Dark mode | Chart axis titles and donut labels were dark-on-dark | `themes/dark/_mazer-dark.scss` |
+| Branding | Logo, favicon, page title, footer | `src/assets/static/images/logo/shoppulse-*`, `src/layouts/*`, `src/partials/footer.html`, `vite.config.js` |
+| Navigation | Sidebar reduced to the app's own pages | `src/sidebar-items.json` |
 
-## Sponsors
+Each row matches one or two commits; see `git log`.
 
-![zuramai's sponsors](https://raw.githubusercontent.com/zuramai/static/main/sponsors.svg)
+### Where Mazer's code was reused or extended
+
+- **Layout and templating:** new pages extend Mazer's Nunjucks `master.html`. The KPI cards are generated by a Nunjucks loop over Mazer's existing `stats-icon` card markup.
+- **Sidebar:** Mazer builds the sidebar from `sidebar-items.json`, so changing the navigation only meant editing that data.
+- **Libraries:** ApexCharts, simple-datatables and Bootstrap's JS were already bundled, so no new UI dependencies were added. The Bootstrap 5 styling for the datatable follows the approach of Mazer's own demo page.
+- **Theme:** Mazer's SCSS variables are `!default`, so `_brand.scss` is imported first and its values win in both themes.
+
+## Decisions and known limitations
+
+- **Responsive layout:** tested at 390, 768 and 1440 px. On phones, wide tables scroll inside their card rather than the whole page scrolling.
+- **The API uses the same file as the JSON mode.** It's read-only for now. If write endpoints are added later, json-server will write back to that file.
+- **Font:** the theme keeps Mazer's bundled Nunito font, to avoid adding a font dependency.
+- **Ignored install scripts:** with `ignore-scripts`, dependency install scripts don't run. None are needed to build this project.
+
+## Credits
+
+Built on [Mazer](https://github.com/zuramai/mazer) by [Saugi](https://saugi.me), MIT licensed (see [LICENSE](LICENSE)). The original README is kept in [README_MAZER.md](README_MAZER.md).
